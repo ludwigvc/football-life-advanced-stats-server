@@ -13,7 +13,6 @@ Advanced Stats Server captures match events through Sider, calculates team and p
 - Player names and minifaces loaded from the game's resources, with the native formation-screen placeholder when a portrait is unavailable.
 - Full-match Momentum, including dangerous attacking actions as well as shots.
 - Competition-inspired overlays, active game fonts and locally generated team crests.
-- Match isolation: Arena, training, replay and penalty shoot-out events are excluded from official-match statistics.
 - JSON/JSONL match archives and a versioned Lua interface for other mods.
 - **96 native layout templates**, including stock FL27/FL26 menus and the indexed custom menu skins.
 
@@ -182,7 +181,6 @@ See the [data API documentation](SiderAddons/content/fl_xg/DATA_API.md), [snapsh
 
 ## What's new in v1.1
 
-- Official-match isolation from Arena/training and replay events.
 - Stable collection between transient native registry publications.
 - Kickoff capture before Sider's score-clock becomes available.
 - Saved-shot xGoals on Target handling using a guarded pre-save trajectory segment.

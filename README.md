@@ -2,7 +2,7 @@
 
 **Live advanced statistics, a native pause-menu page and competition-themed overlays for SP Football Life.**
 
-Release **v1.1 · build 1.1.4**
+Release **v1.2.1** · [download](https://github.com/ludwigvc/football-life-advanced-stats-server/releases/latest)
 
 Advanced Stats Server captures match events through Sider, calculates team and player metrics, and displays them in a dedicated **Advanced Stats** page. Automatic ReShade graphics bring xGoals and full-match Momentum into the broadcast presentation.
 
@@ -52,7 +52,7 @@ Late attachment, missing capture channels or event-buffer overflow can also make
 | **Football Life 2027** | Primary development and in-game testing platform. |
 | **Football Life 2026** | **Experimental.** Static executable checks and offline native tests passed on the inspected build. Installation has been verified; live match validation is pending. |
 | **Sider** | Required. |
-| **ReShade with add-on support** | Required for the broadcast graphics and the no-MenuServer Momentum fallback. The inspected setup uses ReShade 6.8. |
+| **ReShade with add-on support** | Required for the broadcast graphics and the no-MenuServer Momentum fallback. Tested with ReShade 6.8 and 6.9. |
 | **MenuServer / Font Server** | Supported integrations; not bundled. |
 | **CommonLib** | Used when available for same-league exhibition theme detection. Not bundled. |
 
@@ -178,6 +178,24 @@ end
 Automatic career-slot, season and fixture-round detection is not implemented. Consumers can supply career metadata, or users can configure `data_mode` and `career_id` manually. A closed context is not proof of a completed fixture; check quality flags and reconcile with the actual fixture before aggregating career statistics.
 
 See the [data API documentation](SiderAddons/content/fl_xg/DATA_API.md), [snapshot schema](SiderAddons/content/fl_xg/schemas/snapshot.schema.json) and [integration examples](SiderAddons/content/fl_xg/examples/).
+
+## What's new in v1.2.1
+
+A stability update. Statistics, models, themes and menus work as in 1.2.
+
+- **Crash fix.** A crash during the 75' broadcast was traced to a bug in the LuaJIT compiler used by Sider. The mod now runs its code in the LuaJIT interpreter, and drawing was rewritten so the graphics stay fast without it.
+- **Protected overlay memory.** The broadcast image lives in its own guarded memory block; every write is checked before it happens.
+- **Fewer stutters.** Match files are written in the pause menu, at the end, or when the clock has stopped for 8 seconds, not while the ball is in play. Graphics are redrawn only while they are on screen.
+- **Crest and result restoration after Advanced Stats.** The mod follows the page the game actually selects, applies On-Ball Value portraits only on Advanced Stats and asks the game to reload the team crests and result when you leave it.
+
+**Updating from 1.2 or older:** run the new package's `INSTALL.cmd` over the same game folder. It replaces the mod files, backs up what it overwrites, keeps your settings and edited artwork, and adds the two new anti-stutter options to your `config.ini`. Restart the game and Sider completely. Full list in `CHANGELOG.md` inside the package.
+
+### Known limits — reports wanted
+
+- **Team crests, names and result after leaving Advanced Stats.** On some menus the On-Ball Value portraits could stay in place of the crests, or the result could disappear. 1.2.1 rewrites this restoration, but it has not been confirmed visually on every menu skin.
+- **Optimized Realism 3.5 menus.** In a test on 29 December 2026 with this menu pack, the half-time Advanced Stats page showed only the On-Ball Value header (player names), without the statistics. Being investigated; reports with other menu packs are welcome.
+- FL26 support is experimental. Sider 7.3.3 is the tested version on FL27.
+- Running in the interpreter costs about 0.14 ms per frame on average in game, with short one-off peaks (about 10–20 ms) when a broadcast starts and in menus.
 
 ## What's new in v1.1
 
